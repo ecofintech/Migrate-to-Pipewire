@@ -37,49 +37,54 @@ The script will automatically install:
 1. Clone this repository or download the script.
 
 2. Make the script executable:
-   ```bash
+
+```
    chmod +x migrate-to-pipewire.sh
+```
+
 Run the migration:
 
-bash
-Copy code
+
+```
 ./migrate-to-pipewire.sh
+```
 Reconnect your Bluetooth headset manually or via bluetoothctl.
 
 🔍 Post-Migration Verification
 Confirm that PipeWire is active:
 
-bash
-Copy code
+```
 pactl info | grep "Server Name"
 ✅ Expected: PulseAudio (on PipeWire x.x.x)
+```
 
 Check Bluetooth profile and codec:
 
-bash
-Copy code
+```
 pactl list cards | grep -A10 bluez_card
+```
 Test your microphone input:
 
-bash
-Copy code
+```
 pactl list sources short
 parecord --device=<device_name> test.wav
 paplay test.wav
+```
+
 🔁 Optional Rollback
 You can revert to PulseAudio by:
 
 Unmasking PulseAudio:
 
-bash
-Copy code
+```
 systemctl --user unmask pulseaudio.service pulseaudio.socket
+```
 Disabling PipeWire PulseAudio shim:
 
-bash
-Copy code
+```
 systemctl --user disable --now pipewire-pulse.service
 Restarting your session.
+```
 
 📎 License
 MIT License — free to use, modify and distribute.
